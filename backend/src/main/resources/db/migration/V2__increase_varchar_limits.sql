@@ -1,0 +1,6 @@
+ALTER TABLE news_articles ALTER COLUMN summary TYPE TEXT;
+ALTER TABLE news_articles ALTER COLUMN title TYPE TEXT;
+ALTER TABLE news_articles ALTER COLUMN url TYPE TEXT;
+
+ALTER TABLE pnrr_projects ALTER COLUMN title TYPE TEXT;
+ALTER TABLE pnrr_projects ALTER COLUMN description TYPE TEXT;

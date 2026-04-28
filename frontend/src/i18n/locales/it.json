@@ -1,0 +1,43 @@
+{
+  "sidebar": {
+    "dashboard": "Explorer Progetti",
+    "updates": "Ultimi Aggiornamenti",
+    "archive": "Archivio Documentale",
+    "performance": "Analisi delle Performance",
+    "premium": "Premium Access",
+    "upgrade": "Upgrade Now"
+  },
+  "header": {
+    "dashboard": "Dashboard",
+    "database": "Database Nazionale"
+  },
+  "dashboard": {
+    "title": "Explorer Progetti",
+    "subtitle": "Monitoraggio real-time dei finanziamenti e avanzamento lavori PNRR.",
+    "export": "Esporta Dataset",
+    "kpis": {
+      "projects": "Progetti Monitorati",
+      "funding": "Investimento Totale",
+      "regions": "Regioni Coinvolte",
+      "success": "Tasso di Successo"
+    },
+    "charts": {
+      "sector": "Funding by Sector",
+      "region": "Funding by Region"
+    },
+    "table": {
+      "title": "Recent Operations",
+      "cup": "Codice Identificativo (CUP)",
+      "projectTitle": "Titolo Intervento",
+      "sector": "Settore",
+      "region": "Regione",
+      "funding": "Budget Allocato"
+    }
+  },
+  "news": {
+    "title": "Notizie Governative",
+    "subtitle": "Aggregazione intelligente delle ultime disposizioni e comunicati stampa.",
+    "readMore": "Continua a leggere",
+    "empty": "Archivio Notizie Vuoto"
+  }
+}

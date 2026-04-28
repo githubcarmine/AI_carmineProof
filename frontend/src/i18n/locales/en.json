@@ -1,0 +1,43 @@
+{
+  "sidebar": {
+    "dashboard": "Project Explorer",
+    "updates": "Latest Updates",
+    "archive": "Document Archive",
+    "performance": "Performance Analysis",
+    "premium": "Premium Access",
+    "upgrade": "Upgrade Now"
+  },
+  "header": {
+    "dashboard": "Dashboard",
+    "database": "National Database"
+  },
+  "dashboard": {
+    "title": "Project Explorer",
+    "subtitle": "Real-time monitoring of PNRR funding and project progress.",
+    "export": "Export Dataset",
+    "kpis": {
+      "projects": "Monitored Projects",
+      "funding": "Total Investment",
+      "regions": "Involved Regions",
+      "success": "Success Rate"
+    },
+    "charts": {
+      "sector": "Funding by Sector",
+      "region": "Funding by Region"
+    },
+    "table": {
+      "title": "Recent Operations",
+      "cup": "Project ID (CUP)",
+      "projectTitle": "Project Title",
+      "sector": "Sector",
+      "region": "Region",
+      "funding": "Allocated Budget"
+    }
+  },
+  "news": {
+    "title": "Government News",
+    "subtitle": "Smart aggregation of latest provisions and press releases.",
+    "readMore": "Read more",
+    "empty": "Empty News Archive"
+  }
+}

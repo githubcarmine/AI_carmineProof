@@ -1,0 +1,53 @@
+# Production Docker Compose Configuration
+# This file is intended to be used with pre-built images from a container registry (e.g., GitLab CI).
+# 
+# Usage:
+# export DOCKER_REGISTRY=registry.gitlab.com/your-group/your-project
+# export APP_VERSION=latest # or a specific commit SHA
+# docker-compose -f docker-compose.prod.yml up -d
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: pnrr_db_prod
+    environment:
+      POSTGRES_USER: pnrr_user
+      POSTGRES_PASSWORD: pnrr_password
+      POSTGRES_DB: pnrr_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pnrr_user -d pnrr_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  backend:
+    image: ${DOCKER_REGISTRY}/backend:${APP_VERSION:-latest}
+    container_name: pnrr_backend_prod
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/pnrr_db
+      - SPRING_DATASOURCE_USERNAME=pnrr_user
+      - SPRING_DATASOURCE_PASSWORD=pnrr_password
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+
+  frontend:
+    image: ${DOCKER_REGISTRY}/frontend:${APP_VERSION:-latest}
+    container_name: pnrr_frontend_prod
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  postgres_data_prod:
