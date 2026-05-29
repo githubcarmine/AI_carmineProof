@@ -5,7 +5,8 @@ import ProjectsExplorer from './components/ProjectsExplorer';
 import DocumentArchive from './components/DocumentArchive';
 import PerformanceAnalysis from './components/PerformanceAnalysis';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import { LayoutDashboard, Bell, Search, Landmark, ChevronRight, FileText, PieChart } from 'lucide-react';
+import UsersDashboard from './components/UsersDashboard';
+import { LayoutDashboard, Bell, Search, Landmark, ChevronRight, FileText, PieChart, Users } from 'lucide-react';
 import { useState, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -102,6 +103,21 @@ export const AppContent = () => {
               </div>
               <ChevronRight className={`w-4 h-4 opacity-0 transition-opacity group-hover:opacity-100 ${activeTab === 'performance' ? 'opacity-100' : ''}`} />
             </button>
+
+            <button 
+              onClick={() => setActiveTab('users')}
+              className={`w-full flex items-center justify-between p-4 rounded-xl transition-all duration-200 group ${
+                activeTab === 'users' 
+                ? 'bg-secondary-container text-on-secondary-container shadow-sm' 
+                : 'text-on-surface-variant hover:bg-surface-variant/50'
+              }`}
+            >
+              <div className="flex items-center gap-4">
+                <Users className={`w-5 h-5 ${activeTab === 'users' ? 'text-primary' : ''}`} />
+                <span className="font-semibold tracking-wide">Gestione Utenti</span>
+              </div>
+              <ChevronRight className={`w-4 h-4 opacity-0 transition-opacity group-hover:opacity-100 ${activeTab === 'users' ? 'opacity-100' : ''}`} />
+            </button>
           </nav>
 
           <div className="p-6 mt-auto">
@@ -138,7 +154,7 @@ export const AppContent = () => {
               <div className="flex justify-between items-end mb-12">
                 <div>
                   <h2 className="text-4xl font-headline font-extrabold tracking-tight mb-3 text-on-surface">
-                    {activeTab === 'projects' ? t('dashboard.title') : activeTab === 'news' ? t('news.title') : activeTab === 'archive' ? t('sidebar.archive') : activeTab === 'performance' ? t('sidebar.performance') : 'Explorer Progetti'}
+                    {activeTab === 'projects' ? t('dashboard.title') : activeTab === 'news' ? t('news.title') : activeTab === 'archive' ? t('sidebar.archive') : activeTab === 'performance' ? t('sidebar.performance') : activeTab === 'users' ? 'Gestione Utenti' : 'Explorer Progetti'}
                   </h2>
                   <p className="text-on-surface-variant text-lg font-medium">
                     {activeTab === 'projects' 
@@ -149,6 +165,8 @@ export const AppContent = () => {
                       ? 'Gestione centrale della documentazione istituzionale.'
                       : activeTab === 'performance'
                       ? 'Analisi granulare dei flussi finanziari e avanzamento lavori.'
+                      : activeTab === 'users'
+                      ? 'Visualizza, aggiungi, modifica ed esporta gli account del portale.'
                       : 'Ricerca avanzata dei progetti PNRR per CUP e territorio.'}
                   </p>
                 </div>
@@ -164,6 +182,7 @@ export const AppContent = () => {
                 {activeTab === 'explorer' && <ProjectsExplorer />}
                 {activeTab === 'archive' && <DocumentArchive />}
                 {activeTab === 'performance' && <PerformanceAnalysis />}
+                {activeTab === 'users' && <UsersDashboard />}
               </Suspense>
             </div>
           </section>

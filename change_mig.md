@@ -16,6 +16,15 @@
 - Necessita l'adeguamento delle properies nel file `application.properties` affinchè Spring Boot punti al server MySQL su localhost con i relativi driver JDBC di MySQL 8 (`com.mysql.cj.jdbc.Driver`).
 - Per abilitare l'esecuzione su Apache Tomcat esterno occorre pacchettizzare l'applicazione come file WAR: assicurarsi di possedere la main class estesa tramite `SpringBootServletInitializer`.
 
+## Evolutive: Gestione Utenti e Restyling
+- **Database**: Aggiornato `generate_mock_data.sql` per generare dinamicamente utenti fittizi nella nuova tabella `users` senza sovrascrivere i dati preesistenti dei progetti.
+- **Backend**: Implementato stack MVC per l'entità Utente (`User`, `UserRepository`, `UserService`, `UserController`) con API REST CRUD complete sull'endpoint `/api/users`.
+- **Frontend**: 
+  - Restyling completo della palette cromatica (`index.css`) per adottare un tema chiaro, pulito e ad alta leggibilità.
+  - Aggiornato `App.tsx` per includere la rotta e l'icona di navigazione dedicata alla Gestione Utenti.
+  - Creato componente `UsersDashboard.tsx` dotato di data-table, form modale per Inserimento/Modifica e bottoni per la cancellazione (gestiti con mutazioni di `react-query`).
+  - Implementata esportazione massiva client-side della tabella in formato `.csv` (funzione nativa) e `.pdf` (tramite dipendenze `jspdf` e `jspdf-autotable`).
+
 ## Deployment
 - Predisposizione pronta per l'avvio su Tomcat locale preinstallato.
 - Consigliato il deploy sotto forma di pacchetto principale (`ROOT.war`) che elimina la necessità di mappare i sub-context da parte dell'app React.
