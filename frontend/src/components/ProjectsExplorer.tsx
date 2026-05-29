@@ -19,11 +19,13 @@ interface ProjectPage {
   totalElements: number;
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+
 const ProjectsExplorer = () => {
   const { data, isLoading } = useQuery<ProjectPage>({
     queryKey: ['pnrr-projects-explorer'],
     queryFn: async () => {
-      const response = await fetch('/api/pnrr/projects?page=0&size=10');
+      const response = await fetch(`${API_BASE_URL}/api/pnrr/projects?page=0&size=10`);
       return response.json();
     },
   });

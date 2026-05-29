@@ -19,12 +19,14 @@ interface ProjectPage {
   totalElements: number;
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+
 const PnrrDashboard = () => {
   const { t } = useTranslation();
   const { data, isLoading, error } = useQuery<ProjectPage>({
     queryKey: ['pnrr-projects'],
     queryFn: async () => {
-      const response = await fetch('/api/pnrr/projects?page=0&size=10');
+      const response = await fetch(`${API_BASE_URL}/api/pnrr/projects?page=0&size=10`);
       if (!response.ok) throw new Error('Network response was not ok');
       return response.json();
     },

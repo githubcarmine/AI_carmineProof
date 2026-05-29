@@ -15,12 +15,14 @@ interface NewsPage {
   content: NewsArticle[];
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+
 const NewsDashboard = () => {
   const { t } = useTranslation();
   const { data, isLoading, error } = useQuery<NewsPage>({
     queryKey: ['government-news'],
     queryFn: async () => {
-      const response = await fetch('/api/pnrr/news?page=0&size=10');
+      const response = await fetch(`${API_BASE_URL}/api/pnrr/news?page=0&size=10`);
       if (!response.ok) throw new Error('Network response was not ok');
       return response.json();
     },

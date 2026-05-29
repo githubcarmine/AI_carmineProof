@@ -1,46 +1,51 @@
-# PNRR Spending & News Tracker - Agent Context
+# PNRR Spending & News Tracker - Contesto per l'Agente
 
-This file provides critical context and strict operational rules for AI agents working within this repository. **Do not ignore these rules.**
+Questo file fornisce un contesto critico e regole operative rigorose per gli agenti IA che lavorano all'interno di questo repository. **Non ignorare queste regole.**
 
-## 🏗 Architecture & Core Principles
+## 🏗 Architettura e Principi Fondamentali
 
-This project is a full-stack web application designed to monitor Italy's National Recovery and Resilience Plan (PNRR). It adheres to strict modern standards for both the backend and frontend.
+Questo progetto è un'applicazione web full-stack progettata per monitorare il Piano Nazionale di Ripresa e Resilienza (PNRR) italiano. Aderisce a rigorosi standard moderni sia per il backend che per il frontend.
 
-### 1. The "Sovereign Fiscal" Design System (Frontend)
-The frontend uses a custom design system ("Sovereign Fiscal") translated from Stitch.
-*   **DO NOT use standard Tailwind v3 structures.** We use **Tailwind v4** (`@tailwindcss/vite`). All custom colors, fonts, and theme configurations are declared in `frontend/src/index.css` using the `@theme` directive (e.g., `--color-surface-dim: #041329;`).
-*   **NEVER create or modify `tailwind.config.js` or `postcss.config.js`.** They are obsolete in this v4 setup.
-*   **Typography:** The UI strictly uses `Manrope` for headlines and `Inter` for body text.
-*   **Icons:** Always use `lucide-react`.
+### 1. Il Design System "Sovereign Fiscal" (Frontend)
+Il frontend utilizza un design system personalizzato ("Sovereign Fiscal") tradotto da Stitch.
+*   **NON utilizzare le strutture standard di Tailwind v3.** Utilizziamo **Tailwind v4** (`@tailwindcss/vite`). Tutti i colori personalizzati, i font e le configurazioni del tema sono dichiarati in `frontend/src/index.css` usando la direttiva `@theme` (es., `--color-surface-dim: #041329;`).
+*   **NON creare o modificare MAI `tailwind.config.js` o `postcss.config.js`.** Sono obsoleti in questa configurazione v4.
+*   **Tipografia:** L'interfaccia utente utilizza rigorosamente `Manrope` per i titoli e `Inter` per il testo del corpo.
+*   **Icone:** Usa sempre `lucide-react`.
 
-### 2. Live Data over Mocks (Backend & Frontend)
-*   **ABSOLUTELY NO MOCK DATA IN PRODUCTION COMPONENTS.** All data must be fetched dynamically from the Spring Boot backend (`/api/...`).
-*   The backend must fetch data from real external sources (e.g., GitHub raw content for OpenData, Wikipedia API for news).
-*   Always implement robust `try-catch` blocks and fallback returns (e.g., empty arrays) in data clients (`PnrrClient`, `NewsClient`) to prevent the application from crashing if an external API goes down.
+### 2. Dati Live invece di Mock (Backend & Frontend)
+*   **ASSOLUTAMENTE NESSUN DATO MOCK NEI COMPONENTI DI PRODUZIONE.** Tutti i dati devono essere recuperati dinamicamente dal backend Spring Boot (`/api/...`).
+*   Il backend deve recuperare dati da fonti esterne reali (es. contenuto grezzo di GitHub per OpenData, API di Wikipedia per le notizie).
+*   Implementa sempre blocchi `try-catch` robusti e ritorni di fallback (es. array vuoti) nei client dati (`PnrrClient`, `NewsClient`) per evitare che l'applicazione vada in crash se un'API esterna si spegne.
 
-### 3. Testing Strategy (TDD)
-*   **Frontend (`vitest`):** Use React Testing Library. When testing components that use `useQuery`, either wrap them in a `QueryClientProvider` or mock the data response securely.
-*   **Backend (`JUnit 5`, `MockWebServer`, `H2`):** Tests must be *Integration Tests*. Use `@SpringBootTest` and an embedded H2 database (in PostgreSQL mode).
-*   **Database Schema:** Flyway (`V1__init.sql`) is the *single source of truth* for the database schema. In `application-test.properties`, ensure `spring.jpa.hibernate.ddl-auto=none` so Hibernate does not interfere with Flyway.
+### 3. Strategia di Testing (TDD)
+*   **Frontend (`vitest`):** Usa React Testing Library. Quando testi componenti che usano `useQuery`, avvolgili in un `QueryClientProvider` o mocka la risposta dei dati in modo sicuro.
+*   **Backend (`JUnit 5`, `MockWebServer`, `H2`):** I test devono essere *Test di Integrazione*. Usa `@SpringBootTest` e un database H2 integrato (in modalità PostgreSQL).
+*   **Schema del Database:** Flyway (`V1__init.sql`) è l'*unica fonte di verità* per lo schema del database. In `application-test.properties`, assicurati che ci sia `spring.jpa.hibernate.ddl-auto=none` in modo che Hibernate non interferisca con Flyway.
 
-### 4. Internationalization (i18n)
-*   The frontend supports Italian (IT) and English (EN) via `react-i18next`.
-*   If you add new text to the UI, you **MUST** extract it into translation keys and update both `frontend/src/i18n/locales/it.json` and `frontend/src/i18n/locales/en.json`.
-*   Never hardcode Italian or English strings directly in the TSX components unless it is a temporary fallback.
+### 4. Internazionalizzazione (i18n)
+*   Il frontend supporta Italiano (IT) e Inglese (EN) tramite `react-i18next`.
+*   Se aggiungi nuovo testo all'interfaccia utente, **DEVI** estrarlo in chiavi di traduzione e aggiornare sia `frontend/src/i18n/locales/it.json` che `frontend/src/i18n/locales/en.json`.
+*   Non inserire mai stringhe in italiano o inglese direttamente ("hardcoded") nei componenti TSX a meno che non sia un fallback temporaneo.
+
+### 5. Struttura del Backend e Convenzioni
+*   **Nome del Package:** Il backend Java utilizza rigorosamente il package `com.infocamere.pnrr`. Non utilizzare package segnaposto come `com.example...`.
+*   **Posizione dei File:** Tutti i file sorgente Java (Controller, Repository, Service, Model) DEVONO essere posizionati nel percorso della directory corretto: `backend/src/main/java/com/infocamere/pnrr/`. Non posizionare o lasciare mai file Java nella root del repository.
+*   **Applicare le Modifiche:** Dopo aver apportato qualsiasi modifica al codice Java del backend, devi utilizzare gli script batch forniti (`deploy_to_tomcat.bat` o `start_all.bat`) per ricompilare tramite Maven e fare il deploy del nuovo WAR su Tomcat.
 
 ---
 
-## 🛠️ Tooling & Operational Mandates
+## 🛠️ Strumenti e Mandati Operativi
 
-### Context Mode (CRITICAL)
-*   **NEVER execute long-running commands or commands that produce massive output directly in the shell using `run_shell_command`.**
-*   Commands like `mvn test`, `npm test`, `npm run build`, `curl`, or `grep` on large directories **MUST** be run using `mcp__context-mode__ctx_execute` (or `ctx_batch_execute`).
-*   If the shell hook warns you that a command has been redirected to the sandbox, **DO NOT attempt to bypass it** using `bash -c`. Instead, use the `ctx_execute` tool as instructed by the hook.
+### Modalità Contesto (CRITICO)
+*   **NON eseguire MAI comandi a lunga esecuzione o comandi che producono un output massiccio direttamente nella shell usando `run_shell_command`.**
+*   Comandi come `mvn test`, `npm test`, `npm run build`, `curl` o `grep` su grandi directory **DEVONO** essere eseguiti utilizzando `mcp__context-mode__ctx_execute` (o `ctx_batch_execute`).
+*   Se l'hook della shell ti avverte che un comando è stato reindirizzato alla sandbox, **NON tentare di aggirarlo** usando `bash -c`. Usa invece lo strumento `ctx_execute` come indicato dall'hook.
 
-### File Modifications
-*   Prefer the `replace` tool for surgical edits to existing files. Provide enough unique context (e.g., surrounding lines) to ensure the replacement targets the exact right location.
-*   Use `write_file` only for creating new files or completely overwriting small, well-understood files.
+### Modifiche ai File
+*   Preferisci lo strumento `replace` per modifiche chirurgiche ai file esistenti. Fornisci abbastanza contesto univoco (es. le righe circostanti) per assicurarti che la sostituzione miri all'esatta posizione corretta.
+*   Usa `write_file` solo per creare nuovi file o sovrascrivere completamente file piccoli e ben compresi.
 
-### Workflow Alignment
-*   Follow the Conductor methodology. Verify changes by running the respective test suites (`cd frontend && npm test -- --run` and `cd backend && mvn test`).
-*   Always ensure the Docker build succeeds (`docker-compose build`) before finalizing a feature. The Nginx reverse proxy configuration (`frontend/nginx.conf`) is critical for API routing.
+### Allineamento del Workflow
+*   Segui la metodologia Conductor. Verifica le modifiche eseguendo le rispettive suite di test (`cd frontend && npm test -- --run` e `cd backend && mvn test`).
+*   Assicurati sempre che la build di Docker abbia successo (`docker-compose build`) prima di finalizzare una feature. La configurazione del reverse proxy Nginx (`frontend/nginx.conf`) è critica per il routing delle API.

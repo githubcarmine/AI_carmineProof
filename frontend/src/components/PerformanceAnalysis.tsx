@@ -20,11 +20,13 @@ interface ProjectPage {
 
 const COLORS = ['#b9c7e4', '#e9c176', '#3c475a', '#515f78', '#74829d'];
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+
 const PerformanceAnalysis = () => {
   const { data, isLoading } = useQuery<ProjectPage>({
     queryKey: ['pnrr-projects-analysis'],
     queryFn: async () => {
-      const response = await fetch('/api/pnrr/projects?page=0&size=100');
+      const response = await fetch(`${API_BASE_URL}/api/pnrr/projects?page=0&size=100`);
       return response.json();
     },
   });
@@ -47,6 +49,40 @@ const PerformanceAnalysis = () => {
   }, {} as Record<string, number>);
 
   const regionData = Object.entries(regionMap).map(([area, val]) => ({ area, val: `€${(val / 1000000).toFixed(1)}M` }));
+
+  const handleDownloadReport = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/pnrr/projects/stats/monthly`);
+      if (!response.ok) {
+        const errDetails = await response.text();
+        throw new Error(`Errore HTTP ${response.status} dal server. Dettagli: ${errDetails}`);
+      }
+      const data = await response.json();
+
+      if (!data || data.length === 0) {
+        alert('Nessun dato statistico disponibile per il report.');
+        return;
+      }
+
+      // Converti l'array JSON in una stringa CSV
+      const headers = Object.keys(data[0]).join(',');
+      const rows = data.map((row: any) => Object.values(row).map(val => `"${val}"`).join(','));
+      const csvContent = [headers, ...rows].join('\n');
+
+      // Crea il Blob e avvia il download forzato
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'report_carmine_mensile_settore.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Errore durante la generazione del report:', error);
+      alert(`Si è verificato un errore durante la generazione del report CSV: ${(error as Error).message}`);
+    }
+  };
 
   if (isLoading) return <div className="p-8 text-center animate-pulse">Sincronizzazione Analisi...</div>;
 
@@ -99,6 +135,11 @@ const PerformanceAnalysis = () => {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <button type="button" onClick={handleDownloadReport} className="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20">
+              Scarica Report Carmine
+            </button>
           </div>
         </div>
 

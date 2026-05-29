@@ -1,5 +1,5 @@
 CREATE TABLE pnrr_projects (
-    id BIGSERIAL PRIMARY KEY,
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
     cup VARCHAR(255),
     title VARCHAR(255),
     description VARCHAR(255),
@@ -11,7 +11,7 @@ CREATE TABLE pnrr_projects (
 );
 
 CREATE TABLE news_articles (
-    id BIGSERIAL PRIMARY KEY,
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255),
     summary VARCHAR(255),
     url VARCHAR(255),

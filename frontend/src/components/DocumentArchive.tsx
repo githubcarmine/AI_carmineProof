@@ -10,6 +10,8 @@ interface DocumentItem {
   size: string;
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+
 const DocumentArchive = () => {
   const { data: documents = [] } = useQuery<DocumentItem[]>({
     queryKey: ['pnrr-documents'],
@@ -17,7 +19,7 @@ const DocumentArchive = () => {
       // In a real app, this would be a real endpoint. 
       // We return an empty array if the endpoint doesn't exist yet to avoid mocks.
       try {
-        const response = await fetch('/api/pnrr/documents');
+        const response = await fetch(`${API_BASE_URL}/api/pnrr/documents`);
         if (!response.ok) return [];
         return response.json();
       } catch {
